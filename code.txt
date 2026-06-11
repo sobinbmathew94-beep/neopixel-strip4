@@ -1,0 +1,29 @@
+#include <Adafruit_NeoPixel.h>
+
+#define PIN 6 // The digital pin connected to the LED strip
+#define NUMPIXELS 8 // Number of LEDs in your strip (based on the image)
+
+// Initialize the NeoPixel strip object
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin(); // Initialize the strip
+  strip.show(); // Turn all LEDs off initially
+  strip.setBrightness(50); // Set brightness (0-255)
+}
+
+void loop() {
+  // Simple color cycle
+  for(int i=0; i<NUMPIXELS; i++) {
+    // Set each pixel to a different color (Red, Green, Blue mix)
+    strip.setPixelColor(i, strip.Color(150, 0, 150)); 
+    strip.show(); // Update the strip with the new color
+    delay(100); // Wait 100ms
+  }
+  
+  delay(500);
+  strip.clear(); // Turn off all pixels
+  strip.show();
+  delay(500);
+}
+
